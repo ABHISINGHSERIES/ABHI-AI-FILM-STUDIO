@@ -6,6 +6,10 @@ A cinematic documentary-production workspace for ABHI SINGH SERIES.
 
 This repository is the starter UI prototype. It includes project planning, script editing, storyboard planning, voice-over and export settings, and a production quality checklist. AI generation, cloud persistence, media sourcing, and final video rendering are not connected yet.
 
+## Research desk integration
+
+The **Research desk** page reads the latest public report from the companion [YouTube Idea Agent](https://github.com/ABHISINGHSERIES/YouTube-Idea-Agent) and links to its Render dashboard. Agent Reach runs in the companion research workflow; this static frontend does not run CLI commands, hold cookies, or receive provider secrets.
+
 ## Run locally
 
 ```bash
