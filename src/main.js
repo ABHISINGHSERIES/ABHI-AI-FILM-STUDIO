@@ -20,7 +20,12 @@ function render(){
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{page=b.dataset.nav;render()});
  document.querySelector('#new').onclick=create;
  wire(p);
- if(page==='Research desk') loadResearchDesk();
+ if(page==='Research desk') loadResearchDesk(idea=>{
+  const title=String(idea.title||'Untitled idea').slice(0,140);
+  const id=Math.max(0,...projects.map(project=>project.id))+1;
+  projects.unshift({id,title,topic:'Research desk · Agent Reach',status:'Idea',script:String(idea.script||'')});
+  selected=id;save();page='Script room';render();
+ });
 }
 function view(p){
  const heading=(eyebrow,title,sub)=>`<div class="heading"><small>${eyebrow}</small><h1>${title}</h1><p>${sub}</p></div>`;
