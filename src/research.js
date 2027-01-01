@@ -27,7 +27,7 @@ export function researchDeskView() {
   `;
 }
 
-export async function loadResearchDesk() {
+export async function loadResearchDesk(onUseIdea) {
   const target = document.querySelector('#research-feed');
   if (!target) return;
   try {
@@ -63,10 +63,19 @@ export async function loadResearchDesk() {
             <h3>${esc(idea.title || 'Untitled idea')}</h3>
             <p>${esc(idea.hook || '')}</p>
             <div class="research-sources">${sourceLinks || '<span>No source links in this report</span>'}</div>
+            <button class="use-idea" type="button" data-use-idea="${index}">Use this idea in Script Room →</button>
           </article>
         `;
       }).join('') : '<p>No ideas were included in the latest report.</p>'}
     `;
+    target.querySelectorAll('[data-use-idea]').forEach(button => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.useIdea);
+        if (Number.isInteger(index) && ideas[index] && typeof onUseIdea === 'function') {
+          onUseIdea(ideas[index]);
+        }
+      });
+    });
   } catch (error) {
     if (!document.body.contains(target)) return;
     target.innerHTML = `
