@@ -1,6 +1,7 @@
 import './style.css';
+import { researchDeskView, loadResearchDesk } from './research.js';
 
-const nav = ['Overview','Projects','Script room','Storyboard','Visual assets','Voice-over','Edit & export','Settings'];
+const nav = ['Overview','Projects','Script room','Storyboard','Visual assets','Voice-over','Edit & export','Research desk','Settings'];
 const starter = [
  {id:1,title:'Petrol vs Electric Cars',topic:'Technology · India',status:'In progress',script:'What if the biggest change on our roads is not a new engine, but the way we think about energy? Today, we compare petrol and electric cars across cost, convenience, infrastructure and the environment.'},
  {id:2,title:'How Google Maps Knows Everything',topic:'Technology · Explainer',status:'Draft',script:''},
@@ -19,6 +20,12 @@ function render(){
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{page=b.dataset.nav;render()});
  document.querySelector('#new').onclick=create;
  wire(p);
+ if(page==='Research desk') loadResearchDesk(idea=>{
+  const title=String(idea.title||'Untitled idea').slice(0,140);
+  const id=Math.max(0,...projects.map(project=>project.id))+1;
+  projects.unshift({id,title,topic:'Research desk · Agent Reach',status:'Idea',script:String(idea.script||'')});
+  selected=id;save();page='Script room';render();
+ });
 }
 function view(p){
  const heading=(eyebrow,title,sub)=>`<div class="heading"><small>${eyebrow}</small><h1>${title}</h1><p>${sub}</p></div>`;
@@ -29,6 +36,7 @@ function view(p){
  if(page==='Visual assets') return heading('STAGE 04 · VISUALS','Visual asset desk','Plan footage, maps, charts and motion graphics.')+`<div class="cards"><article class="panel"><h3>Stock footage</h3><p>Provider integration pending. Only use media with verified usage rights.</p></article><article class="panel"><h3>Maps & data</h3><p>Build evidence-led maps, charts and labelled comparisons.</p></article><article class="panel"><h3>Motion graphics</h3><p>Titles, callouts, transitions and explainers.</p></article></div>`;
  if(page==='Voice-over') return heading('STAGE 05 · NARRATION','Voice-over studio','Prepare clear Hindi and English narration.')+`<div class="panel"><h3>Voice engine</h3><p>Hindi TTS integration: pending</p><p>Voice selection, pronunciation dictionary and audio preview will be added after engine tests.</p></div>`;
  if(page==='Edit & export') return heading('STAGE 06 · POST-PRODUCTION','Edit & export','Prepare a YouTube-ready documentary.')+`<div class="panel"><h3>Export profile</h3><p>1920 × 1080 · 16:9 · 30 FPS target</p><p>FFmpeg render worker: not connected</p><button disabled>Render video — integration pending</button></div>`;
+ if(page==='Research desk') return heading('STAGE 01 · RESEARCH','Research desk','Bring source-backed ideas from the daily multi-platform research pipeline into your film workspace.')+researchDeskView();
  return heading('STUDIO SETTINGS','Integrations & settings','Connection status is explicit; no integration is marked live without a successful test.')+`<div class="panel"><p>Gemini script generation <b class="pending">Not connected</b></p><p>YouTube research API <b class="pending">Not connected</b></p><p>Hindi voice engine <b class="pending">Not connected</b></p><p>Media provider <b class="pending">Not connected</b></p><p>Render worker <b class="pending">Not connected</b></p><div class="notice">Store credentials in hosting environment variables. Never place API keys in source code or commit them to Git.</div></div>`;
 }
 function projectCard(p){return `<button class="project" data-project="${p.id}"><small>${esc(p.topic)}</small><h3>${esc(p.title)}</h3><span>${esc(p.status)}</span></button>`}
